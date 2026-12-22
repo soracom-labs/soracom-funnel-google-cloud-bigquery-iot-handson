@@ -1,0 +1,4 @@
+.DS_Store
+*.json.key
+*-key.json
+.env
