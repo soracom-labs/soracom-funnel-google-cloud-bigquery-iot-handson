@@ -228,6 +228,3 @@ DROP TABLE `iot_handson.demo_harvest_data`;
 
 ## この先へ
 異常を見つけられるようになりました。次の一歩は、見つけたことを人に知らせることです。`anomaly_results` に異常が入ったら、Pub/Sub と Cloud Run functions でチャットに通知したり、CRM に記録したりできます。
-
----
-⚠ 社外配布前に人によるレビューが必要 (公開前にこの行を消す)

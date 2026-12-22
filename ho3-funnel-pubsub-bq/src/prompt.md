@@ -58,6 +58,3 @@ Use these column aliases exactly as written, in lowercase: ts, ts_jst, imsi, sim
 If several rows have the same message_id, keep only one (QUALIFY ROW_NUMBER()).
 Add short comments in Japanese.
 ```
-
----
-⚠ 社外配布前に人によるレビューが必要 (公開前にこの行を消す)
