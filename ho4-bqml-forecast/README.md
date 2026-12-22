@@ -1,5 +1,7 @@
 # HO4：BigQuery の AI 関数で予測・異常検知し、Data Studio に帯を載せる
 
+![HO4 の構成図](images/HO4_arch_diagram.png)
+
 ## このハンズオンでやること
 BigQuery に貯めたセンサーデータを、SQL だけで「予測」と「異常検知」にかけます。使うのは BigQuery の AI 関数 `AI.FORECAST` と `AI.DETECT_ANOMALIES` です。どちらも、Google の事前学習済み時系列モデル TimesFM をその場で使います。モデルを作ったり学習させたりする必要はありません。
 
