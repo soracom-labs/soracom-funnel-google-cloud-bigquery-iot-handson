@@ -80,7 +80,7 @@ Cloud Shell もファイルのやり取りも使いません。コンソール�
 2. 同じ画面の詳細設定 ([コンテナ、ボリューム、ネットワーキング、セキュリティ] など) を開く
    - 環境変数: `SORACOM_IMSI` = `<IMSI>`、`BQ_TABLE` = `<PROJECT_ID>.iot_handson.harvest_data`、`INITIAL_LOOKBACK_DAYS` = `30`
    - [シークレットを参照]: `SORACOM_AUTH_KEY_ID` ← `iot-handson-soracom-auth-key-id`、`SORACOM_AUTH_KEY` ← `iot-handson-soracom-auth-key`。バージョンは `latest` ではなく番号 (`1`) で固定するのが公式の推奨です
-   - リクエストのタイムアウト: `600` 秒 (既定は 300 秒。初回は過去分をまとめて取るので余裕を持たせる)
+   - リクエストのタイムアウト: `600` 秒 (既定は 300 秒、最大 3,600 秒 = 60 分。初回は過去分をまとめて取るので余裕を持たせる。HO1 の GAS の上限 6 分より長く取れる。[リクエストのタイムアウト](https://docs.cloud.google.com/run/docs/configuring/request-timeout))
    - [セキュリティ] のサービス アカウント: `iot-handson-job`
 3. [作成] を押すと [ソース] タブが開く
    - `main.py` と `requirements.txt` の中身を、AI が生成したコード (または下の本検証のコード) で置き換える

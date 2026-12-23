@@ -94,7 +94,7 @@ SAM ユーザーは、SORACOM のアカウントの中に作る「用途ごと�
 ![[実行数] の画面。1 回の所要時間が見える](images/16_executions.png)
 
 ## HO1 でわかったこと：どこで壁に当たるか
-スプレッドシートと GAS には上限があります (2026 年 11 月時点の Google 公式情報)。
+スプレッドシートと GAS には上限があります (2026 年 12 月時点の Google 公式情報: [Apps Script の割り当て](https://developers.google.com/apps-script/guides/services/quotas)、[Google ドライブに保存できるファイル](https://support.google.com/drive/answer/37603))。
 
 | 項目 | 個人アカウント | Google Workspace |
 |---|---|---|

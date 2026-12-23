@@ -64,6 +64,24 @@ HO4 の入力には、HO2 の `harvest_data` と HO3 の `funnel_view` のどち
 | HO2 | payload は自動で戻す。読めないデータはセンサー列が空になるが、元のデータは `content` 列に残る | センサー列は temp / humi / co2 の決め打ち | プロンプトとテーブルの列名を自分のキーに |
 | HO3 | Funnel (送信データ形式 JSON) が受け付けない (デバイスにエラーが返る) | `data` 列は JSON のまま入る | ビューを作るプロンプトのキー名 |
 
+### 可視化と共有について
+データを見るのは Google スプレッドシート (HO1〜HO3。HO2・HO3 では Connected Sheets) と Data Studio (HO3・HO4) です。Data Studio は、2026 年 4 月に Looker Studio から名称が変わったサービスです ([リリースノート](https://docs.cloud.google.com/looker/docs/studio/release-notes))。
+
+Google Workspace を使っていれば、スプレッドシートも Data Studio のレポートも、組織のアカウントや Google グループを指定して共有できます。管理者が設定した共有ポリシー (組織外への共有の制限など) もそのまま効くので、閲覧者のためのユーザー管理を別に作る必要はありません ([Data Studio のレポートの共有](https://docs.cloud.google.com/looker/docs/studio/ways-to-share-your-reports))。
+
+閲覧者に BigQuery の権限が要るかどうかは、使い方で変わります。
+
+| 使い方 | 閲覧者に BigQuery の権限 | 説明 |
+|---|---|---|
+| Connected Sheets を共有し、閲覧者は見るだけ | 不要 | シートに取り込まれた結果は見られる。データの更新はできない |
+| Connected Sheets で閲覧者にもデータを更新させる | 必要 | 閲覧者に **BigQuery ジョブユーザー** (プロジェクト) と **BigQuery データ閲覧者** (データセット) を付ける (HO3 手順 8) |
+| Data Studio のデータソースが「オーナーの認証情報」(既定) | 不要 | オーナーの権限でクエリが走る |
+| Data Studio のデータソースが「閲覧者の認証情報」 | 必要 | 閲覧者ごとの権限でクエリが走る。権限がない人にはデータが表示されない |
+
+公式の説明: [Connected Sheets](https://docs.cloud.google.com/bigquery/docs/connected-sheets)、[Data Studio のデータの認証情報](https://docs.cloud.google.com/looker/docs/studio/data-credentials-article)
+
+閲覧者が多いときは、個人ではなく Google グループに権限を付けると管理が楽です。
+
 ---
 
 
