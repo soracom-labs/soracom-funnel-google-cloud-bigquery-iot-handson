@@ -1,4 +1,4 @@
-# SORACOM × Google Cloud ハンズオン：IoT データを集めて、貯めて、見て、AI で予測する
+# SORACOM と Google Cloud で小さく始める IoT データ分析基盤ハンズオン ： IoT データを集めて、貯めて、見て、AI で予測する
 
 SORACOM に届いた IoT デバイスのデータを Google Cloud の BigQuery に取り込み、見える化し、SQL だけで予測と異常検知まで進む 4 本のハンズオンです。
 
