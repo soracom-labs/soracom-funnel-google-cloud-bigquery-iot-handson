@@ -143,7 +143,7 @@ GROUP BY day ORDER BY day;
 新しいスプレッドシート > [データ] > [データコネクタ] > [BigQuery に接続] > `<PROJECT_ID>` > `iot_handson` > `harvest_data`。BigQuery のデータを、スプレッドシートの画面のまま扱えます (HO3 で詳しく使います)。
 
 ## 費用と片付け
-- 費用の要素: Cloud Run (実行時間)、Cloud Scheduler (ジョブ数)、Secret Manager (シークレット数とアクセス回数)、BigQuery (保存量とクエリ)。少量なら無料枠に収まることが多いですが、最新の料金は各公式ページで確認してください
+- 費用の要素: Cloud Run (実行時間)、Cloud Scheduler (ジョブ数)、Secret Manager (シークレット数とアクセス回数)、BigQuery (保存量とクエリ)。SORACOM 側は Harvest Data の利用料金に加え、データ保持期間延長オプションを有効にしている場合は API での取得にデータエクスポート料金がかかります ([データ保持期間を延長する](https://users.soracom.io/ja-jp/docs/harvest/extend/))。少量なら無料枠に収まることが多いですが、最新の料金は各公式ページで確認してください
 - 片付け: Scheduler のジョブ → Cloud Run のサービス → シークレット 2 つ → サービスアカウント → BigQuery のテーブル (HO3 も続けるならデータセットは残す)
 
 ## なぜ次が必要か

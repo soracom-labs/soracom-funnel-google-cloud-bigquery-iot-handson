@@ -14,7 +14,19 @@ IoT デバイスが SORACOM に送ったセンサーデータ (温度・湿度�
 | [HO3](ho3-funnel-pubsub-bq/) | Funnel → Pub/Sub → BigQuery / Cloud Storage | SORACOM Funnel、Pub/Sub、BigQuery、Cloud Storage、Gemini in BigQuery、Connected Sheets、Data Studio | 取り込みのコードをなくし、届いた瞬間に流れ込ませる |
 | [HO4](ho4-bqml-forecast/) | BigQuery の AI 関数で予測・異常検知 | BigQuery (AI.FORECAST / AI.DETECT_ANOMALIES、TimesFM)、Data Studio | SQL だけで「この先どうなるか」「いつもと違う」がわかる |
 
-4 つは順番に積み上がります。HO1 → HO2 で「置き場所」の壁 (セル数・実行時間・シートの重さ) が、HO2 → HO3 で「取り込みの運用」の壁 (コード・スケジュール・重複・鮮度) がなくなり、HO3 → HO4 で「データを見る」から「予測・検知に使う」へ進みます。HO4 は同梱のサンプルデータでも試せるので、HO4 だけ試すこともできます。
+4 つは順番に積み上がるように作っています。HO1 → HO2 で「置き場所」の壁 (セル数・実行時間・シートの重さ) が、HO2 → HO3 で「取り込みの運用」の壁 (コード・スケジュール・重複・鮮度) がなくなり、HO3 → HO4 で「データを見る」から「予測・検知に使う」へ進みます。HO4 は同梱のサンプルデータでも試せるので、HO4 だけ試すこともできます。
+
+### 進め方の例
+必ずしも HO1 から順番にたどる必要はありません。今の状況に近いところから始めてください。
+
+| 進め方 | 向いている状況 |
+|---|---|
+| HO1 → HO2 → HO4 | デバイスと SORACOM 側の設定は変えずに、クラウド側だけを作り替えて広げたい |
+| HO1 → HO3 → HO4 | Harvest Data への保存は続けながら、Funnel を追加して取り込みを自動にしたい |
+| HO3 → HO4 | 最初から Google Cloud にデータを貯めて、あとの拡張に備えたい |
+| HO4 のみ | デバイスがなくても、同梱のサンプルデータで予測・異常検知を試したい |
+
+HO4 の入力には、HO2 の `harvest_data` と HO3 の `funnel_view` のどちらも使えます (HO4 手順 0)。
 
 ### 想定する読者
 - AWS や Google Cloud は触ったことがあり、AI にコードを書かせることにも抵抗がない
@@ -37,10 +49,12 @@ IoT デバイスが SORACOM に送ったセンサーデータ (温度・湿度�
 
 | デバイスの送り方 | やること |
 |---|---|
-| JSON を HTTP などで送る | そのままで OK |
-| UDP / TCP で JSON の文字列を送る | SIM グループでバイナリパーサー `@json` を有効にする (HO1 手順 0) |
+| JSON を HTTP で送る | ヘッダーに `Content-Type: application/json` を付けて送る。HO3 では Funnel の送信データ形式を「JSON」にする (「(指定しない)」のまま Unified Endpoint に HTTP で送ると、ヘッダーにかかわらずテキストとして扱われる) |
+| UDP / TCP で JSON の文字列を送る | SIM グループでバイナリパーサー `@json` を有効にする (HO1 手順 0)。UDP / TCP のデータは、中身が JSON でもそのままではバイナリとして扱われる |
 | 生のバイナリ (バイト列) を送る | バイナリパーサーのカスタムフォーマット (例 `temp:0:int16:/10`) で JSON にする |
 | CSV・独自テキストなど | デバイス側で JSON にする |
+
+バイナリパーサーが Harvest Data や Funnel に効くのは、UDP / TCP で送った場合だけです。HTTP で送るデバイスは、デバイス側で JSON にして送ります。
 
 キー名が `temp` `humi` `co2` でないデバイスでも進められます。各 HO で「自分のデータに合わせて直すところ」を示します。
 

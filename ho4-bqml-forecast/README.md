@@ -72,7 +72,7 @@ SELECT MIN(ts) AS first, MAX(ts) AS last, COUNT(*) AS n
 FROM `iot_handson.demo_harvest_data`
 ```
 
-> 自分のデータで試すときは、各 SQL の `demo_harvest_data` と列名 (`temperature` など) を、HO3 の `funnel_view` と列名 (`temp` など) に置き換えます。1 週間以上たまっていることが目安です。
+> 自分のデータで試すときは、各 SQL の `demo_harvest_data` と列名 (`temperature` など) を、HO3 の `funnel_view` と列名 (`temp` など) に置き換えます。HO2 の `harvest_data` も列名は `funnel_view` と同じ (`ts` / `temp` / `humi` / `co2`) なので、同じように置き換えられます。1 週間以上たまっていることが目安です。
 
 ## 手順 1：BigQuery Studio を開く
 [BigQuery] > [BigQuery Studio] > [+] (新しいクエリ)
