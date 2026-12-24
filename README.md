@@ -61,6 +61,7 @@ HO2〜HO4 は、前の HO で作ったものを使う前提で書いています
   - 共通: BigQuery API
   - HO3: Cloud Pub/Sub API、Cloud Storage API
   - HO2 で追加する API は HO2 の手順 1 にあります
+- HO3 ではサービスアカウントキーを作ります。2024 年 5 月 3 日以降に作成された Google Cloud の組織では、キーの作成が既定で禁止されているので、先に管理者へ確認してください (HO3 手順 0)
 - BigQuery にデータセット `iot_handson` を東京に作る (HO3・HO4。HO2 は手順 2 で作ります)。BigQuery Studio で [クエリ設定] > [詳細オプション] > [データのロケーション] を `asia-northeast1` にしてから、次の SQL を実行します ([データセットの作成](https://docs.cloud.google.com/bigquery/docs/datasets))
   ```sql
   CREATE SCHEMA IF NOT EXISTS `iot_handson`
@@ -139,7 +140,7 @@ Google Workspace を使っていれば、スプレッドシートも Data Studio
 
 ## 注意
 - 本リポジトリの内容は 2026 年 12 月時点の検証にもとづきます。各サービスの画面・仕様・料金は変わることがあります。最新の情報は各公式ドキュメントで確認してください
-- 作ったリソースには料金がかかるものがあります。試し終わったら、各ハンズオンの「費用と片付け」に沿って削除してください
+- 作ったリソースには料金がかかるものがあります。少量のデータでも、すべてが無料枠に収まるわけではありません (HO3 の Pub/Sub のサブスクリプションや、東京リージョンの Cloud Storage など)。試し終わったら、各ハンズオンの「費用と片付け」に沿って削除してください
 
 ## ライセンス
 [MIT License](LICENSE)

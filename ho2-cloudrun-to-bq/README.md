@@ -143,8 +143,13 @@ GROUP BY day ORDER BY day;
 新しいスプレッドシート > [データ] > [データコネクタ] > [BigQuery に接続] > `<PROJECT_ID>` > `iot_handson` > `harvest_data`。BigQuery のデータを、スプレッドシートの画面のまま扱えます (HO3 で詳しく使います)。
 
 ## 費用と片付け
-- 費用の要素: Cloud Run (実行時間)、Cloud Scheduler (ジョブ数)、Secret Manager (シークレット数とアクセス回数)、BigQuery (保存量とクエリ)。SORACOM 側は Harvest Data の利用料金に加え、データ保持期間延長オプションを有効にしている場合は API での取得にデータエクスポート料金がかかります ([データ保持期間を延長する](https://users.soracom.io/ja-jp/docs/harvest/extend/))。少量なら無料枠に収まることが多いですが、最新の料金は各公式ページで確認してください
-- 片付け: Scheduler のジョブ → Cloud Run のサービス → シークレット 2 つ → サービスアカウント → BigQuery のテーブル (HO3 も続けるならデータセットは残す)
+- 費用の要素: Cloud Run (実行時間)、Cloud Scheduler (ジョブ数)、Secret Manager (シークレット数とアクセス回数)、BigQuery (保存量とクエリ)、Artifact Registry (関数のイメージの保存量)、Cloud Storage (関数のソースコードの保存)。SORACOM 側は Harvest Data の利用料金に加え、データ保持期間延長オプションを有効にしている場合は API での取得にデータエクスポート料金がかかります ([データ保持期間を延長する](https://users.soracom.io/ja-jp/docs/harvest/extend/))。最新の料金は各公式ページで確認してください
+- 無料枠に収まらないことがあるもの ([Google Cloud の無料枠](https://docs.cloud.google.com/free/docs/free-cloud-features))
+  - Artifact Registry: 無料枠は 0.5 GB です。デプロイを繰り返してイメージがたまると超えることがあります
+  - Cloud Storage: 無料枠は米国の一部リージョンだけで、東京は対象外です。ソースコードだけなので、かかってもわずかです
+  - Cloud Scheduler (3 ジョブ) と Secret Manager (6 バージョン) の無料枠は、請求先アカウント全体で合算されます
+- 片付け: Scheduler のジョブ → Cloud Run のサービス → Artifact Registry のイメージ → ソースコード用のバケット → シークレット 2 つ → サービスアカウント → BigQuery のテーブル (HO3 も続けるならデータセットは残す)
+  - イメージ (リポジトリ `cloud-run-source-deploy`) とソースコード用のバケット (`run-sources-<PROJECT_ID>-asia-northeast1`) は、関数のデプロイ時に自動で作られます ([関数のデプロイ](https://docs.cloud.google.com/run/docs/deploy-functions))。ほかの関数やサービスも同じ場所を使うので、このハンズオンの分だけを消してください
 
 ## なぜ次が必要か
 置き場所の壁はなくなりましたが、取りに行く方式なので次の手間が残ります。

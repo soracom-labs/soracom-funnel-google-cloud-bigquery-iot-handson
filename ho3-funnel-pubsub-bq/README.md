@@ -25,6 +25,7 @@
 - **HO3 から始める場合**は、トップの README の「[HO1 以外から始める場合の準備](../README.md#ho1-以外から始める場合の準備)」を済ませてから手順 1 に進みます (SIM グループ、Unified Endpoint への送信、Google Cloud のプロジェクトと API、データセット `iot_handson`)
 - HO1・HO2 を済ませた場合は、同じ SIM グループに Funnel を**追加**します。Harvest Data への保存と HO2 の取り込みはそのまま続きます
 - Funnel は**設定したあとに届いたデータだけ**を転送します。Harvest Data の過去データは移りません
+- **サービスアカウントキーを作れるか、先に確認してください。** 2024 年 5 月 3 日以降に作成された Google Cloud の組織では、組織のポリシー `iam.disableServiceAccountKeyCreation` により、キーの作成が既定で禁止されています。該当する場合は、組織のポリシーの管理者に、ハンズオン用のプロジェクトを例外にできるか相談してください ([サービス アカウント キーの作成と削除](https://docs.cloud.google.com/iam/docs/keys-create-delete))
 - Funnel から Pub/Sub に送るところだけを最小構成で試すなら、SORACOM のドキュメント「[Google Cloud Pub/Sub アダプターを使用する](https://users.soracom.io/ja-jp/docs/funnel/google-cloud-pubsub/)」も参考になります。このハンズオンでは、Funnel 用のサービスアカウントの権限をプロジェクト全体ではなくトピックにだけ付けるなど、運用を意識した設定にしています (手順 2)
 
 ## 手順 1：Pub/Sub のトピックを作る
@@ -232,7 +233,14 @@ Data Studio は、2026 年 4 月に Looker Studio から名称が変わったサ
 | 権限 | Funnel 用のサービスアカウントはトピックへの送信だけ。Pub/Sub のサービスエージェントはデータセットとバケットへの書き込みだけ |
 
 ## 費用と片付け
-- 費用の要素: SORACOM Funnel (リクエスト数)、Pub/Sub (データ量)、Cloud Storage (保存量)、BigQuery (保存量とクエリ。Connected Sheets と Data Studio の更新もクエリ)。最新の料金は各公式ページで確認してください
+- 費用の要素: SORACOM Funnel (リクエスト数)、Pub/Sub (データ量)、Cloud Storage (保存量と書き込み回数)、BigQuery (保存量とクエリ。Connected Sheets と Data Studio の更新もクエリ)。最新の料金は各公式ページで確認してください
+- 無料枠の対象外のものと、超えやすいもの。金額は、デバイス 1 台が 1 分おきに 1 KB のデータを送る場合の概算です (2026 年 12 月時点)
+
+  | 対象 | 無料枠 | 1 か月の目安 |
+  |---|---|---|
+  | Pub/Sub の BigQuery / Cloud Storage サブスクリプション | 対象外。Pub/Sub の無料枠 (毎月 10 GiB) は使えない ([Pub/Sub の料金](https://cloud.google.com/pubsub/pricing)) | それぞれ約 0.002 ドル |
+  | Cloud Storage (東京) | 対象外。無料枠は米国の一部リージョンだけ ([Cloud Storage の料金](https://cloud.google.com/storage/pricing)) | 書き込みが約 0.04 ドル (5 分ごとに 1 ファイル)。保存量の料金は別 |
+  | SORACOM Funnel | 毎月 50,000 リクエスト ([SORACOM Funnel の料金](https://soracom.jp/services/funnel/)) | 1 台なら無料枠内 (約 43,200〜44,640 リクエスト)。2 台以上で超える |
 - 片付けの順番: SIM グループの Funnel 設定を OFF → サブスクリプション (`iot-handson-funnel-to-bq`、`iot-handson-funnel-to-gcs`、残っていれば `iot-handson-funnel-sub`) → トピック → バケット → テーブルとビュー → サービスアカウント (キーごと) → 認証情報ストアの `iot-handson-funnel-pubsub`
 
 ## なぜ次が必要か
