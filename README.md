@@ -46,6 +46,27 @@ HO4 の入力には、HO2 の `harvest_data` と HO3 の `funnel_view` のどち
 - Google アカウント (HO1)。Google Cloud のプロジェクト (HO2〜HO4)。リージョンは東京 (asia-northeast1) を使います
 - 作るものの名前は `iot-handson-` (BigQuery は `iot_handson`) で始めます。片付けのときに探しやすくなります
 
+### HO1 以外から始める場合の準備
+HO2〜HO4 は、前の HO で作ったものを使う前提で書いています。HO2〜HO4 のどれかから始める場合は、先に次を済ませてください。前の HO を済ませた人は、ここを飛ばして構いません。
+
+**SORACOM 側 (HO2・HO3)**
+- IoT SIM を SIM グループに入れる ([グループを作成する](https://users.soracom.io/ja-jp/docs/group-configuration/create-group/)、[IoT SIM が所属するグループを切り替える](https://users.soracom.io/ja-jp/docs/group-configuration/set-group/))。HO1・HO2 は Harvest Data を、HO3 は Funnel をこのグループで有効にします
+- デバイスの送信先を Unified Endpoint (`uni.soracom.io`) にする ([Unified Endpoint](https://users.soracom.io/ja-jp/docs/unified-endpoint/))。データの形は、次の「送信データの形について」を参照してください
+- HO2 から始める場合は、HO1 の手順 0 (データが JSON で保存されているか) と手順 1 (SAM ユーザーと認証キー) も済ませます。HO2 はこの認証キーで Harvest Data を読みます
+
+**Google Cloud 側 (HO2〜HO4)**
+- 課金を有効にしたプロジェクト ([プロジェクトの作成と管理](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects)、[プロジェクトの課金を有効にする](https://docs.cloud.google.com/billing/docs/how-to/modify-project))。検証用に新しく作ると、片付けがプロジェクトごと消すだけで済みます
+- 作業する人の権限は、プロジェクトのオーナーを想定しています。HO2・HO3 ではサービスアカウントやトピック・データセットに権限を付けるため、編集者だけでは足りないことがあります ([ロールの概要](https://docs.cloud.google.com/iam/docs/roles-overview))
+- 使う API を有効にする ([API の有効化](https://docs.cloud.google.com/service-usage/docs/enable-disable))。すでに有効なら不要です
+  - 共通: BigQuery API
+  - HO3: Cloud Pub/Sub API、Cloud Storage API
+  - HO2 で追加する API は HO2 の手順 1 にあります
+- BigQuery にデータセット `iot_handson` を東京に作る (HO3・HO4。HO2 は手順 2 で作ります)。BigQuery Studio で [クエリ設定] > [詳細オプション] > [データのロケーション] を `asia-northeast1` にしてから、次の SQL を実行します ([データセットの作成](https://docs.cloud.google.com/bigquery/docs/datasets))
+  ```sql
+  CREATE SCHEMA IF NOT EXISTS `iot_handson`
+  OPTIONS (location = 'asia-northeast1');
+  ```
+
 ### 送信データの形について (HO1〜HO3 共通)
 いちばん効く準備は、**SORACOM に届いた時点でデータを JSON にしておくこと**です。
 
