@@ -22,8 +22,10 @@
 | BigQuery サブスクリプション | `iot-handson-funnel-to-bq` |
 
 ## 手順 0：前提
-- HO1・HO2 と同じ SIM グループに Funnel を**追加**します。Harvest Data への保存と HO2 の取り込みはそのまま続きます
+- **HO3 から始める場合**は、トップの README の「[HO1 以外から始める場合の準備](../README.md#ho1-以外から始める場合の準備)」を済ませてから手順 1 に進みます (SIM グループ、Unified Endpoint への送信、Google Cloud のプロジェクトと API、データセット `iot_handson`)
+- HO1・HO2 を済ませた場合は、同じ SIM グループに Funnel を**追加**します。Harvest Data への保存と HO2 の取り込みはそのまま続きます
 - Funnel は**設定したあとに届いたデータだけ**を転送します。Harvest Data の過去データは移りません
+- Funnel から Pub/Sub に送るところだけを最小構成で試すなら、SORACOM のドキュメント「[Google Cloud Pub/Sub アダプターを使用する](https://users.soracom.io/ja-jp/docs/funnel/google-cloud-pubsub/)」も参考になります。このハンズオンでは、Funnel 用のサービスアカウントの権限をプロジェクト全体ではなくトピックにだけ付けるなど、運用を意識した設定にしています (手順 2)
 
 ## 手順 1：Pub/Sub のトピックを作る
 [Pub/Sub] > [トピック] > [トピックを作成]
@@ -57,6 +59,10 @@
 2. [保存]
 3. ダウンロードした JSON ファイルを削除する
 4. 受信確認: [Pub/Sub] > [サブスクリプション] > `iot-handson-funnel-sub` > [メッセージ] > [PULL]。デバイスの次の送信で 1 件出れば OK
+   - 次の送信を待たずに試すなら、デバイスで次のコマンドを実行します。Funnel だけを有効にしたグループでは `204 No Content`、Harvest Data も有効なグループでは `200 OK` と、サービスごとの結果が返ります
+     ```bash
+     curl -v -H content-type:application/json -d '{"temp":25.5,"humi":52.5,"co2":797}' uni.soracom.io
+     ```
 
 ![認証情報を登録する前。[+] の位置](images/05_funnel_setting_before.png)
 ![Funnel の設定](images/05_funnel_setting_final.png)
