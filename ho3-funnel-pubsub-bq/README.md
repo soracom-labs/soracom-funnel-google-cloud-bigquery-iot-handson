@@ -239,7 +239,7 @@ Data Studio は、2026 年 4 月に Looker Studio から名称が変わったサ
   | 対象 | 無料枠 | 1 か月の目安 |
   |---|---|---|
   | Pub/Sub の BigQuery / Cloud Storage サブスクリプション | 対象外。Pub/Sub の無料枠 (毎月 10 GiB) は使えない ([Pub/Sub の料金](https://cloud.google.com/pubsub/pricing)) | それぞれ約 0.002 ドル |
-  | Cloud Storage (東京) | 対象外。無料枠は米国の一部リージョンだけ ([Cloud Storage の料金](https://cloud.google.com/storage/pricing)) | 書き込みが約 0.04 ドル (5 分ごとに 1 ファイル)。保存量の料金は別 |
+  | Cloud Storage (東京) | 対象外。無料枠は米国の一部リージョンだけ ([Cloud Storage の料金](https://cloud.google.com/storage/pricing)) | 書き込みが約 0.16 ドル (本検証では 1 日約 1,080 ファイル。バッチの最大時間は 5 分でも、それより早く分かれて書き出される)。保存量の料金は別 |
   | SORACOM Funnel | 毎月 50,000 リクエスト ([SORACOM Funnel の料金](https://soracom.jp/services/funnel/)) | 1 台なら無料枠内 (約 43,200〜44,640 リクエスト)。2 台以上で超える |
 - 片付けの順番: SIM グループの Funnel 設定を OFF → サブスクリプション (`iot-handson-funnel-to-bq`、`iot-handson-funnel-to-gcs`、残っていれば `iot-handson-funnel-sub`) → トピック → バケット → テーブルとビュー → サービスアカウント (キーごと) → 認証情報ストアの `iot-handson-funnel-pubsub`
 
